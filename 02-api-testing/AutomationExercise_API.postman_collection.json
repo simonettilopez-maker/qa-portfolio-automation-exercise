@@ -1,0 +1,83 @@
+{
+  "info": {
+    "_postman_id": "7131b23f-b3b2-452b-8980-de25f02cf456",
+    "name": "AutomationExercise_API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46986671",
+    "_collection_link": "https://go.postman.co/collection/46986671-7131b23f-b3b2-452b-8980-de25f02cf456?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET - All Products List",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://automationexercise.com/api/productsList",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "productsList"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Verify Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body contains responseCode and message\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property(\"responseCode\");",
+              "    pm.expect(body).to.have.property(\"message\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "email",
+              "value": "josefina.test@qa.com"
+            },
+            {
+              "key": "password",
+              "value": "Password123"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/verifyLogin",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "verifyLogin"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
